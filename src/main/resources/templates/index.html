@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${profile.nama} + ' | Portofolio Retro'">Portofolio Retro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="hud-bar">
+    <div class="hud-inner">
+        <div class="hud-hearts" aria-label="Status">
+            <span class="heart heart-full" aria-hidden="true">&#9829;</span>
+            <span class="heart heart-full" aria-hidden="true">&#9829;</span>
+            <span class="heart heart-empty" aria-hidden="true">&#9829;</span>
+            <span class="hud-tag">TRPL CWE</span>
+        </div>
+
+        <nav class="hud-nav" aria-label="Navigasi utama">
+            <a href="#profil">PROFIL</a>
+            <a href="#pendidikan">PENDIDIKAN</a>
+            <a href="#keahlian">KEAHLIAN</a>
+            <a href="#proyek">PROYEK</a>
+            <a href="#kontak">KONTAK</a>
+        </nav>
+
+        <div class="hud-score">
+            <span>LVL 02</span>
+            <span th:text="'NIM:' + ${profile.nim}">NIM:202515013</span>
+        </div>
+    </div>
+</header>
+
+<main class="page-wrap">
+
+    <section id="profil" class="retro-window">
+        <div class="window-top">
+            <div class="window-dots">
+                <span></span><span></span><span></span>
+            </div>
+            <span class="window-title">PLAYER_PROFILE.EXE</span>
+            <span class="window-badge">ONLINE</span>
+        </div>
+
+        <div class="hero-body">
+            <div class="hero-title-wrap">
+                <p class="pixel-kicker">PORTOFOLIO MAHASISWA</p>
+                <h1 class="pixel-display" th:text="${profile.nama}">Ahmad Rifansyah Harahap</h1>
+                <p class="hero-sub">
+                    <span th:text="${profile.prodi}">Teknologi Rekayasa Perangkat Lunak</span>
+                    &bull;
+                    <span th:text="${profile.kampus}">Politeknik Kelapa Sawit Citra Widya Edukasi</span>
+                </p>
+            </div>
+
+            <div class="profile-grid">
+                <div class="avatar-frame">
+                    <img th:src="@{${profile.foto}}" th:alt="'Foto ' + ${profile.nama}">
+                    <span class="avatar-caption" th:text="'ID ' + ${profile.nim}">ID 202515013</span>
+                </div>
+
+                <div class="profile-info">
+                    <div class="stat-chips">
+                        <span class="chip chip-yellow" th:text="'NIM: ' + ${profile.nim}">NIM: 202515013</span>
+                        <span class="chip chip-blue" th:text="${profile.prodi}">Teknologi Rekayasa Perangkat Lunak</span>
+                    </div>
+                    <p class="profile-desc" th:text="${profile.deskripsi}">Deskripsi singkat mahasiswa.</p>
+                    <div class="hero-actions">
+                        <a href="#proyek" class="retro-btn retro-btn-primary">LIHAT PROYEK</a>
+                        <a href="#kontak" class="retro-btn retro-btn-secondary">KIRIM PESAN</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pendidikan" class="retro-card card-yellow">
+        <div class="section-head">
+            <span class="pixel-badge badge-dark">STAGE 01</span>
+            <h2 class="pixel-heading">RIWAYAT PENDIDIKAN</h2>
+        </div>
+
+        <div class="edu-watermark" aria-hidden="true">2025</div>
+
+        <div class="edu-grid">
+            <article class="edu-item" th:each="edu : ${profile.pendidikan}">
+                <span class="edu-year" th:text="${edu.tahun}">2025 - Sekarang</span>
+                <h3 th:text="${edu.institusi}">Institusi</h3>
+                <p th:text="${edu.jenjang}">Jenjang</p>
+            </article>
+        </div>
+
+        <div class="pixel-timeline" aria-hidden="true">
+            <div class="timeline-track">
+                <span class="t-block active"></span>
+                <span class="t-block active"></span>
+                <span class="t-block active"></span>
+                <span class="t-block active"></span>
+                <span class="t-block active"></span>
+                <span class="t-block active"></span>
+                <span class="t-block"></span>
+                <span class="t-block"></span>
+            </div>
+            <div class="timeline-labels">
+                <span>2017</span>
+                <span>2020</span>
+                <span>2023</span>
+                <span>2025</span>
+                <span>NOW</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="keahlian" class="retro-card card-cream">
+        <div class="section-head">
+            <span class="pixel-badge badge-blue">STAGE 02</span>
+            <h2 class="pixel-heading">KEAHLIAN &amp; LEVEL</h2>
+        </div>
+
+        <div class="skills-list">
+            <div class="skill-row" th:each="skill : ${skills}">
+                <div class="skill-meta">
+                    <span class="skill-name" th:text="${skill.nama}">Nama Keahlian</span>
+                    <span class="skill-level"
+                          th:text="${skill.tingkat} + ' (' + ${skill.persentase} + '%)'">Menengah (75%)</span>
+                </div>
+                <div class="skill-bar-track" role="progressbar"
+                     th:attr="aria-valuenow=${skill.persentase}, aria-valuemin=0, aria-valuemax=100">
+                    <div class="skill-bar-fill" th:style="'width:' + ${skill.persentase} + '%'"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyek" class="retro-card card-cream">
+        <div class="section-head">
+            <span class="pixel-badge badge-red">STAGE 03</span>
+            <h2 class="pixel-heading">DAFTAR PROYEK</h2>
+        </div>
+
+        <div class="projects-grid">
+            <article class="project-card" th:each="project, stat : ${projects}">
+                <div class="project-top">
+                    <span class="project-num" th:text="'QUEST #' + ${project.id}">QUEST #1</span>
+                    <span class="project-tech" th:text="${project.teknologi}">Java</span>
+                </div>
+                <h3 class="project-title" th:text="${project.judul}">Judul Proyek</h3>
+                <p class="project-desc" th:text="${project.deskripsi}">Deskripsi Proyek</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="kontak" class="retro-card card-cream">
+        <div class="section-head">
+            <span class="pixel-badge badge-yellow">FINAL STAGE</span>
+            <h2 class="pixel-heading">KONTAK &amp; PESAN</h2>
+        </div>
+
+        <div class="contact-layout">
+            <div class="contact-info">
+                <p class="contact-lead">Ingin berdiskusi seputar proyek atau kuliah? Hubungi melalui tautan di bawah atau kirim pesan langsung.</p>
+                <div class="contact-links">
+                    <a class="contact-box" th:href="'mailto:' + ${profile.email}">
+                        <span class="contact-label">EMAIL</span>
+                        <span class="contact-val" th:text="${profile.email}">email@example.com</span>
+                    </a>
+                    <a class="contact-box" th:href="${profile.github}" target="_blank" rel="noopener noreferrer">
+                        <span class="contact-label">GITHUB</span>
+                        <span class="contact-val" th:text="${profile.github}">https://github.com/username</span>
+                    </a>
+                </div>
+            </div>
+
+            <form id="contactForm" class="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="nama">NAMA</label>
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama kamu" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">EMAIL</label>
+                    <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="pesan">PESAN</label>
+                    <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan kamu di sini..." required></textarea>
+                </div>
+                <button type="submit" id="submitBtn" class="retro-btn retro-btn-primary">KIRIM PESAN &#9658;</button>
+                <div id="formStatus" class="form-status" aria-live="polite"></div>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer class="retro-footer">
+    <p th:text="${profile.nama} + ' (' + ${profile.nim} + ') — Spring Boot + Thymeleaf'"></p>
+</footer>
+
+<script th:src="@{/js/contact.js}"></script>
+</body>
+</html>
