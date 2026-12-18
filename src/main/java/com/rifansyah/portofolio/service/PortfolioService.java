@@ -39,7 +39,7 @@ public class PortfolioService {
                 "Mahasiswa Teknologi Rekayasa Perangkat Lunak di Politeknik Kelapa Sawit Citra Widya Edukasi. "
                         + "Fokus mempelajari logika pemrograman, pembuatan aplikasi CRUD, dan pengembangan web dengan Spring Boot.",
                 "ahmadrifansyah1234@gmail.com",
-                "https://github.com/username",
+                "https://github.com/ahmadrifansyah1234-lab",
                 riwayat
         );
 
